@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ job.name }}{% endblock %}
+{% block content %}
+<p><a href="/">All jobs</a></p>
+<h1>{{ job.name }}</h1>
+<p class="muted">Client: {{ job.client_name }}</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Cost code</th>
+      <th scope="col">Description</th>
+      <th scope="col" class="money">Budget</th>
+      <th scope="col" class="money">Approved so far</th>
+      <th scope="col" class="money">Remaining</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for line in budget %}
+    <tr>
+      <td>{{ line.cost_code }}</td>
+      <td>{{ line.description }}</td>
+      <td class="money">{{ line.budget | money }}</td>
+      <td class="money">{{ line.approved | money }}</td>
+      {% if line.remaining < 0 %}
+      <td class="money over">{{ -line.remaining | money }} over budget</td>
+      {% else %}
+      <td class="money">{{ line.remaining | money }}</td>
+      {% endif %}
+    </tr>
+    {% else %}
+    <tr><td colspan="5">This job has no estimate yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="muted">Budgets and approved amounts are before tax.</p>
+{% endblock %}

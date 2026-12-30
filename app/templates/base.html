@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Jobs{% endblock %} | PO Checker</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; color: #1f2933; margin: 0 auto; max-width: 860px; padding: 24px 16px; }
+    a { color: #0b5cad; }
+    h1 { margin-bottom: 0; }
+    .muted { color: #5b6773; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; margin-top: 24px; width: 100%; }
+    th, td { border-bottom: 1px solid #d9dfe5; padding: 10px 8px; text-align: left; }
+    .money { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .over { color: #b42318; font-weight: 600; }
+    footer { border-top: 1px solid #d9dfe5; margin-top: 40px; padding-top: 12px; }
+  </style>
+</head>
+<body>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="muted">This is a demo. The job, suppliers and amounts are made up.</footer>
+</body>
+</html>

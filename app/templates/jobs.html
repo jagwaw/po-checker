@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Jobs</h1>
+<ul>
+  {% for job in jobs %}
+  <li><a href="/jobs/{{ job.id }}">{{ job.name }}</a> <span class="muted">for {{ job.client_name }}</span></li>
+  {% else %}
+  <li>No jobs yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
